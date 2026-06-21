@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>📰 Fake News Detector</h1>
+    <p>Analyze whether a news article is real or fake using AI</p>
+
+    <form action="/predict" method="post">
+        <textarea name="news" placeholder="Paste your news text here..."></textarea>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result {{ 'fake' if 'Fake' in prediction_text else 'real' }}">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+</div>
+
+    </ul>
+<hr>
+
+<h3>Or Check News from URL</h3>
+
+<form action="/predict_url" method="post">
+    <input type="text" name="url" placeholder="Enter news URL here..." style="width:100%; padding:10px; border-radius:5px;">
+    <button type="submit">Check URL</button>
+</form>
+</body>
+</html>
